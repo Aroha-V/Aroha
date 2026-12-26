@@ -184,7 +184,7 @@ function Welcome({ onChip }) {
         <div className="h-px w-10" style={{ background:'#E8002D' }} />
       </div>
       <p className="text-[14px] text-center leading-[1.75] mb-9 max-w-[380px]" style={{ color: textMuted }}>
-        Ask about disease outbreaks, case counts, death tolls, and trends across India's surveillance dataset.
+        Ask about disease outbreaks, case counts, death tolls, and trends across India&apos;s surveillance dataset.
       </p>
       <div className="flex flex-wrap gap-2 justify-center max-w-[540px]">
         {CHIPS.map((c, i) => (
@@ -290,13 +290,34 @@ function AuthModal({ defaultTab = 'login', onClose, onAuth }) {
   const [showPw, setShowPw] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [otpStep, setOtpStep] = useState(false);
+  const [otpCode, setOtpCode] = useState('');
+  const [challengeId, setChallengeId] = useState('');
+  const [otpPurpose, setOtpPurpose] = useState('signup');
+  const [resendAfter, setResendAfter] = useState('');
+  const [resendSeconds, setResendSeconds] = useState(0);
+
+  useEffect(() => {
+    if (!otpStep || !resendAfter) return undefined;
+    const updateCountdown = () => {
+      setResendSeconds(Math.max(0, Math.ceil((new Date(resendAfter).getTime() - Date.now()) / 1000)));
+    };
+    updateCountdown();
+    const timer = setInterval(updateCountdown, 1000);
+    return () => clearInterval(timer);
+  }, [otpStep, resendAfter]);
 
   const submit = async (e) => {
     e.preventDefault();
     setError(''); setLoading(true);
     try {
-      const endpoint = tab === 'login' ? '/api/auth/login' : '/api/auth/signup';
-      const body = tab === 'login' ? { email, password } : { name, email, password };
+      const verifyingOtp = otpStep;
+      const endpoint = verifyingOtp
+        ? otpPurpose === 'google' ? '/api/auth/google/verify' : '/api/auth/signup/verify'
+        : tab === 'login' ? '/api/auth/login' : '/api/auth/signup';
+      const body = verifyingOtp
+        ? { challengeId, code: otpCode }
+        : tab === 'login' ? { email, password } : { name, email, password };
       const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -304,9 +325,73 @@ function AuthModal({ defaultTab = 'login', onClose, onAuth }) {
       });
       const data = await res.json();
       if (!res.ok) { setError(data.error || 'Something went wrong.'); return; }
-      onAuth(data.user);
+      if (verifyingOtp) {
+        onAuth(data.user);
+      } else if (tab === 'signup') {
+        setChallengeId(data.challengeId);
+        setOtpPurpose('signup');
+        setResendAfter(data.resendAfter);
+        setOtpCode('');
+        setPassword('');
+        setOtpStep(true);
+      } else {
+        onAuth(data.user);
+      }
     } catch { setError('Network error. Please try again.'); }
     finally { setLoading(false); }
+  };
+
+  const handleResendCode = async () => {
+    setError('');
+    setLoading(true);
+    try {
+      const endpoint = otpPurpose === 'google' ? '/api/auth/google/resend' : '/api/auth/signup/resend';
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ challengeId }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        if (data.retryAfterSeconds) {
+          setResendAfter(new Date(Date.now() + data.retryAfterSeconds * 1000).toISOString());
+        }
+        setError(data.error || 'A new verification code could not be sent.');
+        return;
+      }
+      setChallengeId(data.challengeId);
+      setResendAfter(data.resendAfter);
+      setOtpCode('');
+    } catch {
+      setError('A new verification code could not be sent.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const restartSignup = () => {
+    const wasGoogle = otpPurpose === 'google';
+    setOtpStep(false);
+    setChallengeId('');
+    setOtpCode('');
+    setResendAfter('');
+    setResendSeconds(0);
+    setOtpPurpose('signup');
+    setPassword('');
+    setError(wasGoogle
+      ? 'The previous code cannot be reused. Start Google sign-in again to request a new code.'
+      : 'The previous code cannot be reused. Enter your password to start signup again.');
+  };
+
+  const switchToSignin = () => {
+    setTab('login');
+    setOtpStep(false);
+    setOtpPurpose('signup');
+    setChallengeId('');
+    setOtpCode('');
+    setResendAfter('');
+    setPassword('');
+    setError('');
   };
 
   const handleGoogleSignIn = async () => {
@@ -324,10 +409,20 @@ function AuthModal({ defaultTab = 'login', onClose, onAuth }) {
         setError(data.error || 'Google sign-in failed.');
         return;
       }
-      onAuth(data.user);
-    } catch (err) {
-      console.error('[Google Auth Error]', err);
-      setError('Google sign-in failed. Make sure you completed the Firebase configuration steps.');
+      if (data.otpRequired) {
+        setChallengeId(data.challengeId);
+        setOtpPurpose('google');
+        setResendAfter(data.resendAfter);
+        setOtpCode('');
+        setOtpStep(true);
+        setPassword('');
+      } else if (data.user) {
+        onAuth(data.user);
+      } else {
+        setError('Google sign-in could not be completed.');
+      }
+    } catch {
+      setError('Google sign-in failed. Check the Google and Firebase configuration, then try again.');
     } finally {
       setLoading(false);
     }
@@ -358,21 +453,73 @@ function AuthModal({ defaultTab = 'login', onClose, onAuth }) {
         </div>
 
         {/* Tabs */}
-        <div className="flex mx-6 mb-5 rounded-lg overflow-hidden" style={{ background:'#F9FAFB', border:'1px solid #E5E7EB' }}>
-          {['login','signup'].map((t) => (
-            <button key={t} onClick={() => { setTab(t); setError(''); }}
-              className="flex-1 py-2 text-[13px] font-semibold transition-all duration-200"
-              style={{
-                background: tab===t ? 'linear-gradient(135deg,#5B6CF9,#4457F5)' : 'transparent',
-                color: tab===t ? '#fff' : '#6B7280',
-              }}>
-              {t === 'login' ? 'Sign in' : 'Sign up'}
-            </button>
-          ))}
-        </div>
+        {!otpStep && (
+          <div className="flex mx-6 mb-5 rounded-lg overflow-hidden" style={{ background:'#F9FAFB', border:'1px solid #E5E7EB' }}>
+            {['login','signup'].map((t) => (
+              <button key={t} onClick={() => { setTab(t); setError(''); }}
+                className="flex-1 py-2 text-[13px] font-semibold transition-all duration-200"
+                style={{
+                  background: tab===t ? 'linear-gradient(135deg,#5B6CF9,#4457F5)' : 'transparent',
+                  color: tab===t ? '#fff' : '#6B7280',
+                }}>
+                {t === 'login' ? 'Sign in' : 'Sign up'}
+              </button>
+            ))}
+          </div>
+        )}
 
         {/* Form */}
         <form onSubmit={submit} className="px-6 pb-6 flex flex-col gap-3">
+          {otpStep ? (
+            <>
+              <p className="text-[13px] leading-5 text-center" style={{ color:'#6B7280' }}>
+                {otpPurpose === 'google'
+                  ? 'A six-digit verification code was sent to the email address verified by Google.'
+                  : <>If this address can be used for signup, a six-digit code was sent to <span className="font-semibold text-[#374151]">{email}</span>. If you already have an account, sign in instead.</>}
+              </p>
+              <div className="flex flex-col gap-1.5">
+                <label htmlFor="signup-otp-code" className="text-[11px] font-semibold uppercase" style={{ color:'#6B7280', letterSpacing:'.08em' }}>Verification code</label>
+                <input
+                  id="signup-otp-code"
+                  type="text"
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
+                  pattern="[0-9]{6}"
+                  maxLength={6}
+                  value={otpCode}
+                  onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                  required
+                  placeholder="000000"
+                  className="w-full px-3 py-3 rounded-lg text-center text-[20px] tracking-[.35em] outline-none transition-all text-[#111827]"
+                  style={{ background:'#F9FAFB', border:'1px solid #E5E7EB', color:'#111827' }}
+                />
+              </div>
+              {error && (
+                <div className="px-3 py-2 rounded-lg text-[13px]" style={{ background:'rgba(220,38,38,.05)', border:'1px solid rgba(220,38,38,.2)', color:'#DC2626' }}>
+                  {error}
+                </div>
+              )}
+              <button type="submit" disabled={loading || otpCode.length !== 6}
+                className="w-full py-3 mt-1 rounded-lg text-[14px] font-semibold text-white transition-all"
+                style={{ background: loading || otpCode.length !== 6 ? '#E5E7EB' : 'linear-gradient(135deg,#5B6CF9,#4457F5)', cursor: loading || otpCode.length !== 6 ? 'not-allowed' : 'pointer', color: loading || otpCode.length !== 6 ? '#9CA3AF' : '#fff' }}>
+                {loading ? 'Please wait…' : otpPurpose === 'google' ? 'Verify email and sign in' : 'Verify email and create account'}
+              </button>
+              <button type="button" disabled={loading || resendSeconds > 0} onClick={handleResendCode}
+                className="w-full py-2 text-[13px] font-semibold disabled:cursor-not-allowed"
+                style={{ color: loading || resendSeconds > 0 ? '#9CA3AF' : '#4457F5' }}>
+                {resendSeconds > 0 ? `Resend code in ${resendSeconds}s` : 'Resend verification code'}
+              </button>
+              <div className="flex justify-center gap-4 pt-1 text-[12px]">
+                <button type="button" disabled={loading || resendSeconds > 0} onClick={restartSignup} className="font-semibold hover:underline disabled:cursor-not-allowed" style={{ color:loading || resendSeconds > 0 ? '#9CA3AF' : '#4457F5' }}>
+                  {resendSeconds > 0 ? `Restart in ${resendSeconds}s` : otpPurpose === 'google' ? 'Restart Google sign-in' : 'Restart signup'}
+                </button>
+                <button type="button" disabled={loading} onClick={switchToSignin} className="font-semibold hover:underline" style={{ color:'#6B7280' }}>
+                  Sign in instead
+                </button>
+              </div>
+            </>
+          ) : (
+            <>
           {tab === 'signup' && (
             <div className="flex flex-col gap-1.5">
               <label className="text-[11px] font-semibold uppercase" style={{ color:'#6B7280', letterSpacing:'.08em' }}>Full name</label>
@@ -461,6 +608,8 @@ function AuthModal({ defaultTab = 'login', onClose, onAuth }) {
               {tab==='login' ? 'Sign up' : 'Sign in'}
             </button>
           </p>
+            </>
+          )}
         </form>
       </div>
     </div>
@@ -559,7 +708,7 @@ function Sidebar({ open, user, conversations, activeConvId, onNewChat, onSelectC
                     Create account
                   </button>
                   <p className="text-[11px]" style={{ color: txtMute }}>
-                    You can still chat without signing in — history won't be saved.
+                    You can still chat without signing in — history won&apos;t be saved.
                   </p>
                 </div>
               ) : conversations.length === 0 ? (
