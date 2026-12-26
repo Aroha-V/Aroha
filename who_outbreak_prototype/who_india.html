@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WHO Disease Outbreak News - India</title>
+<style>
+:root { --red: #c8102e; --ink: #1c2430; --muted: #5b6675; --line: #e4e8ee; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; color: var(--ink);
+       background: #f5f7fa; }
+header { background: var(--red); color: #fff; padding: 22px 28px; }
+header h1 { margin: 0 0 4px; font-size: 22px; }
+header .sub { font-size: 13px; opacity: .92; }
+.toolbar { display: flex; gap: 12px; align-items: center; padding: 14px 28px;
+           background: #fff; border-bottom: 1px solid var(--line); position: sticky;
+           top: 0; z-index: 5; }
+.toolbar input { flex: 1; max-width: 420px; padding: 9px 12px; font-size: 14px;
+                 border: 1px solid #c9d1db; border-radius: 6px; }
+.toolbar .count { font-size: 13px; color: var(--muted); }
+main { padding: 20px 28px 40px; max-width: 980px; margin: 0 auto; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 10px;
+        padding: 16px 18px; margin-bottom: 14px; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+.card .meta { display: flex; gap: 10px; align-items: center; font-size: 12px;
+              color: var(--muted); margin-bottom: 6px; flex-wrap: wrap; }
+.badge { background: #fdeaec; color: var(--red); font-weight: 600;
+         padding: 2px 8px; border-radius: 999px; }
+.card h2 { font-size: 16px; margin: 2px 0 8px; line-height: 1.35; }
+.card h2 a { color: var(--ink); text-decoration: none; }
+.card h2 a:hover { color: var(--red); text-decoration: underline; }
+.card p { margin: 0; font-size: 13.5px; line-height: 1.5; color: #39424e; }
+.card .more { display: inline-block; margin-top: 8px; font-size: 13px;
+              font-weight: 600; color: var(--red); text-decoration: none; }
+footer { padding: 18px 28px 30px; max-width: 980px; margin: 0 auto;
+         font-size: 12px; color: var(--muted); line-height: 1.6; }
+footer a { color: var(--muted); }
+.empty { color: var(--muted); font-size: 14px; padding: 30px 0; }
+.stats { background: #fff; border: 1px solid var(--line); border-radius: 10px;
+         padding: 16px 18px; margin-bottom: 16px; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+.stats h3 { margin: 0 0 8px; font-size: 15px; }
+.stats .big { font-size: 14px; color: #39424e; margin: 0 0 10px; }
+.stats .big strong { color: var(--red); }
+.stats table { border-collapse: collapse; font-size: 13px; margin-bottom: 4px; }
+.stats td, .stats th { padding: 4px 20px 4px 0; text-align: left; }
+.stats th { color: var(--muted); font-weight: 600; border-bottom: 1px solid var(--line); }
+.stats .note { margin: 8px 0 0; font-size: 12px; color: var(--muted); line-height: 1.5; }
+@media print {
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { background: #fff; }
+  .toolbar { display: none; }
+  .card, .stats { break-inside: avoid; page-break-inside: avoid; box-shadow: none; }
+  main { padding: 16px 0 24px; }
+  a { color: inherit; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>WHO Disease Outbreak News &mdash; India (36)</h1>
+  <div class="sub">AROHA prototype demo &middot; generated 2026-10-17 16:37 UTC &middot; 36 of 3,155 records (country view) &middot; same records as Pinecone namespace who_don</div>
+</header>
+<div class="toolbar">
+  <input id="q" type="search" placeholder="Filter by disease, country, DON id..."
+         oninput="filterCards()">
+  <span class="count" id="count">36 shown</span>
+</div>
+<main>
+  <section class="stats">
+    <h3>At a glance</h3>
+    <p class="big"><strong>36</strong> reports &middot; latest: <strong>2026-06-25 (2026-DON609)</strong></p>
+    <table>
+      <tr><th>Disease family</th><th>Reports</th></tr>
+      <tr><td>Dengue</td><td>9</td></tr>
+      <tr><td>Nipah virus</td><td>7</td></tr>
+      <tr><td>Meningococcal disease</td><td>5</td></tr>
+      <tr><td>Avian influenza</td><td>4</td></tr>
+      <tr><td>Zika virus</td><td>3</td></tr>
+      <tr><td>Chandipura virus / AES</td><td>1</td></tr>
+      <tr><td>Buffalopox</td><td>1</td></tr>
+      <tr><td>Food-borne illness</td><td>1</td></tr>
+      <tr><td>Leptospirosis</td><td>1</td></tr>
+      <tr><td>Cholera</td><td>1</td></tr>
+      <tr><td>Plague</td><td>1</td></tr>
+      <tr><td>Chikungunya</td><td>1</td></tr>
+      <tr><td>Japanese encephalitis</td><td>1</td></tr>
+    </table>
+    <p class="note">Title-matched reports only. 104 additional WHO reports mention India in their overview text - re-render with --include-overview to include them.</p>
+  </section>
+  <article class="card">
+    <div class="meta">
+      <span class="badge">2026-DON609</span>
+      <span>2026-06-25</span>
+      <span>WHO Disease Outbreak News</span>
+    </div>
+    <h2><a href="https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON609" target="_blank" rel="noopener">Nipah virus disease - India</a></h2>
+    <p>On 11 June 2026, WHO was informed of a laboratory-confirmed case of Nipah virus infection reported in Kozhikode district, Kerala State. Initial positive results were obtained through PCR testing at local laboratories and were subsequently confirmed by RT‑PCR at the National Institute of Virology, Pune. The case is an ...</p>
+    <a class="more" href="https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON609" target="_blank" rel="noopener">Read on who.int &rarr;</a>
+  </article>
+  <article class="card">
+    <div class="meta">
+      <span class="badge">2026-DON593</span>
+      <span>2026-01-30</span>
+      <span>WHO Disease Outbreak News</span>
+    </div>
+    <h2><a href="https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON593" target="_blank" rel="noopener">Nipah virus disease - India</a></h2>
+    <p>On 26 January 2026, the India IHR NFP notified WHO of two confirmed NiV infection cases that occurred in West Bengal State. Preliminary laboratory testing suggested NiV infection, and confirmation was received from the National Institute of Virology, Pune on 13 January 2026. The cases were confirmed through Reverse ...</p>
+    <a class="more" href="https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON593" target="_blank" rel="noopener">Read on who.int &rarr;</a>
+  </article>
+  <article class="card">
+    <div class="meta">
+      <span class="badge">2025-DON577</span>
+      <span>2025-08-06</span>
+      <span>WHO Disease Outbreak News</span>
+    </div>
+    <h2><a href="https://www.who.int/emergencies/disease-outbreak-news/item/2025-DON577" target="_blank" rel="noopener">Nipah Virus Infection - India</a></h2>
+    <p>Between 17 May and 12 July 2025, the Information and Public Relations Department, Government of Kerala through a series of official press releases informed about four confirmed NiV cases, including two deaths, due to NiV infection from two districts of Kerala State. Of the four cases, two were reported from Malappuram ...</p>
+    <a class="more" href="https://www.who.int/emergencies/disease-outbreak-news/item/2025-DON577" target="_blank" rel="noopener">Read on who.int &rarr;</a>
+  </article>
+  <article class="card">
+    <div class="meta">
+      <span class="badge">2025-DON549</span>
+      <span>2025-01-29</span>
+      <span>WHO Disease Outbreak News</span>
+    </div>
+    <h2><a href="https://www.who.int/emergencies/disease-outbreak-news/item/2025-DON549" target="_blank" rel="noopener">Zika virus disease – India</a></h2>
+    <p>Between 1 January and 31 December 2024, a cumulative total of 151 ZVD cases were reported from three states in India (Gujarat, Karnataka, and Maharashtra states). Maharashtra State reported a cumulative total of 140 ZVD cases through the Integrated Disease Surveillance Programme (IDSP). Among the 140 cases, the ...</p>
+    <a class="more" href="https://www.who.int/emergencies/disease-outbreak-news/item/2025-DON549" target="_blank" rel="noopener">Read on who.int &rarr;</a>
+  </article>
+  <article class="card">
+    <div class="meta">
+      <span class="badge">2024-DON529</span>
+      <span>2024-08-23</span>
+      <span>WHO Disease Outbreak News</span>
+    </div>
+    <h2><a href="https://www.who.int/emergencies/disease-outbreak-news/item/2024-DON529" target="_blank" rel="noopener">Acute encephalitis syndrome due to Chandipura virus – India</a></h2>
+    <p>Between early June and 15 August 2024, the Ministry of Health and Family Welfare of the Government of India reported 245 cases of AES including 82 deaths (CFR 33%). A total of 43 districts in India are currently reporting AES cases. Cases are sporadically present across various districts as in previous outbreaks. ...</p>
+    <a class="more" href="https://www.who.int/emergencies/disease-outbreak-news/item/2024-DON529" target="_blank" rel="noopener">Read on who.int &rarr;</a>
+  </article>
+  <article class="card">
+    <div class="meta">
+      <span class="badge">2024-DON523</span>
+      <span>2024-06-11</span>
+      <span>WHO Disease Outbreak News</span>
+    </div>
+    <h2><a href="https://www.who.int/emergencies/disease-outbreak-news/item/2024-DON523" target="_blank" rel="noopener">Avian Influenza A (H9N2)- India</a></h2>
+    <p>On 22 May 2024, WHO received a notification from the IHR NFP regarding a human case of avian influenza A(H9N2) virus infection in West Bengal state, India. The patient is a 4-year-old child residing in West Bengal state. The case, previously diagnosed with hyperreactive airway disease, initially presented to the ...</p>
+    <a class="more" href="https://www.who.int/emergencies/disease-outbreak-news/item/2024-DON523" target="_blank" rel="noopener">Read on who.int &rarr;</a>
+  </article>
+  <article class="card">
+    <div class="meta">
+      <span class="badge">2005DON119</span>
+      <span>2024-03-12</span>
+      <span>WHO Disease Outbreak News</span>
+    </div>
+    <h2><a href="https://www.who.int/emergencies/disease-outbreak-news/item/2005DON119" target="_blank" rel="noopener">Meningococcal disease - India</a></h2>
+    <p>As of 8th June, 2005, the cumulative total is now 405 cases with 48 deaths (CFR=11.9 %). 314 cases discharged from hospital. Control measures are underway including contact tracing, chemoprophylaxis of household contacts, and immunization of high risk groups. Serogroup A has been confirmed by the National Institute of ...</p>
+    <a class="more" href="https://www.who.int/emergencies/disease-outbreak-news/item/2005DON119" target="_blank" rel="noopener">Read on who.int &rarr;</a>
+  </article>
+  <article class="card">
+    <div class="meta">
+      <span class="badge">2023-DON490</span>
+      <span>2023-10-03</span>
+      <span>WHO Disease Outbreak News</span>
+    </div>
+    <h2><a href="https://www.who.int/emergencies/disease-outbreak-news/item/2023-DON490" target="_blank" rel="noopener">Nipah virus infection - India</a></h2>
+    <p>Between 12 and 15 September 2023, a total of six laboratory-confirmed cases of Nipah virus infection including two deaths were reported by the State Government of Kerala. All confirmed cases were males within the age range of 9 to 45 years old and were reported within the Kozhikode district of Kerala. The first case ...</p>
+    <a class="more" href="https://www.who.int/emergencies/disease-outbreak-news/item/2023-DON490" target="_blank" rel="noopener">Read on who.int &rarr;</a>
+  </article>
+  <article class="card">
+    <div class="meta">
+      <span class="badge">2021-DON339</span>
+      <span>2021-10-14</span>
+      <span>WHO Disease Outbreak News</span>
+    </div>
+    <h2><a href="https://www.who.int/emergencies/disease-outbreak-news/item/zika-virus-disease-india" target="_blank" rel="noopener">Zika Virus Disease – India</a></h2>
+    <p>On 8 July 2021, a Zika virus (ZIKV) infection was laboratory-confirmed in a resident of Kerala state, south-west India. This represents the first Zika virus disease case ever reported from Kerala. ZIKV viral RNA was detected through RT-PCR testing at the National Institute of Virology (NIV) Pune, in a blood sample ...</p>
+    <a class="more" href="https://www.who.int/emergencies/disease-outbreak-news/item/zika-virus-disease-india" target="_blank" rel="noopener">Read on who.int &rarr;</a>
+  </article>
+  <article class="card">
+    <div class="meta">
+      <span class="badge">2021-DON337</span>
+      <span>2021-09-24</span>
+      <span>WHO Disease Outbreak News</span>
+    </div>
+    <h2><a href="https://www.who.int/emergencies/disease-outbreak-news/item/nipah-virus-disease---india" target="_blank" rel="noopener">Nipah virus disease - India</a></h2>
+    <p>On 4 September 2021, the Kerala State Health department reported an isolated case of Nipah virus disease in Kozhikode district, Kerala state, India. Nipah has a relatively high case fatality ratio, and is an emerging zoonotic disease of public health importance in the South East Asia and Western Pacific WHO Regions. ...</p>
+    <a class="more" href="https://www.who.int/emergencies/disease-outbreak-news/item/nipah-virus-disease---india" target="_blank" rel="noopener">Read on who.int &rarr;</a>
+  </article>
+  <article class="card">
+    <div class="meta">
+      <span class="badge">2021-DON332</span>
+      <span>2021-08-16</span>
+      <span>WHO Disease Outbreak News</span>
+    </div>
+    <h2><a href="https://www.who.int/emergencies/disease-outbreak-news/item/human-infection-with-avian-influenza-a(h5n1)-ｰ-india" target="_blank" rel="noopener">Human infection with avian influenza A(H5N1) ｰ India</a></h2>
+    <p>On 21 July 2021, the National IHR focal point of India notified WHO of one human case of avian Influenza A(H5N1) from Haryana state, northern India. This is the first reported case of human infection of influenza A(H5N1) virus in India. The patient was a boy under 18 years of age with a recently diagnosed underlying ...</p>
+    <a class="more" href="https://www.who.int/emergencies/disease-outbreak-news/item/human-infection-with-avian-influenza-a(h5n1)-ｰ-india" target="_blank" rel="noopener">Read on who.int &rarr;</a>
+  </article>
+  <article class="card">
+    <div class="meta">
+      <span class="badge">no DON id</span>
+      <span>1996 report (archive: 2021-06-08)</span>
+      <span>WHO Disease Outbreak News</span>
+    </div>
+    <h2><a href="https://www.who.int/emergencies/disease-outbreak-news/item/1996_04_11-en" target="_blank" rel="noopener">1996 - Buffalopox in India</a></h2>
+    <p>11 April 1996 Disease Outbreak Reported Five suspected pediatric cases of buffalopox virus infection from two villages in Beed district, Maharashtra State were under investigation in March. The cases coincided with infections in cattle. During 1992-1994, 3 cases of buffalopox were confirmed in humans and 7 in buffalos ...</p>
+    <a class="more" href="https://www.who.int/emergencies/disease-outbreak-news/item/1996_04_11-en" target="_blank" rel="noopener">Read on who.int &rarr;</a>
+  </article>
+  <article class="card">
+    <div class="meta">
+      <span class="badge">no DON id</span>
+      <span>1996 report (archive: 2021-06-08)</span>
+      <span>WHO Disease Outbreak News</span>
+    </div>
+    <h2><a href="https://www.who.int/emergencies/disease-outbreak-news/item/1996_08_12a-en" target="_blank" rel="noopener">1996 - Outbreak of food-borne intoxication in India</a></h2>
+    <p>12 August 1996 Disease Outbreak Reported As at 9 August, 105 patients had been hospitalized in Bombay with food-borne intoxication. Experts from the National Institute for Communicable Diseases, Delhi, have been called to investigate the cause of outbreak and to advise on its control. WHO Regional Office for South ...</p>
+    <a class="more" href="https://www.who.int/emergencies/disease-outbreak-news/item/1996_08_12a-en" target="_blank" rel="noopener">Read on who.int &rarr;</a>
+  </article>
+  <article class="card">
+    <div class="meta">
+      <span class="badge">no DON id</span>
+      <span>1996 report (archive: 2021-06-08)</span>
+      <span>WHO Disease Outbreak News</span>
+    </div>
+    <h2><a href="https://www.who.int/emergencies/disease-outbreak-news/item/1996_10_17a-en" target="_blank" rel="noopener">1996 - Dengue/dengue haemorrhagic fever in India</a></h2>
+    <p>17 October 1996 Disease Outbreak Reported An outbreak of dengue haemorrhagic fever in Delhi has been reported by the media. WHO is seeking official information from the Ministry of Health</p>
+    <a class="more" href="https://www.who.int/emergencies/disease-outbreak-news/item/1996_10_17a-en" target="_blank" rel="noopener">Read on who.int &rarr;</a>
+  </article>
+  <article class="card">
+    <div class="meta">
+      <span class="badge">no DON id</span>
+      <span>1996 report (archive: 2021-06-08)</span>
+      <span>WHO Disease Outbreak News</span>
+    </div>
+    <h2><a href="https://www.who.int/emergencies/disease-outbreak-news/item/1996_10_24-en" target="_blank" rel="noopener">1996 - Dengue/dengue haemorrhagic fever in India - Update</a></h2>
+    <p>24 October 1996 Disease Outbreak Reported The National Institute of Communicable Diseases (NICD), Delhi reported 5 930 cases of dengue and dengue haemorrhagic fever of which 251 were fatal as at 22 October 1996. These numbers were based on reports received from hospitals in Delhi. Over half of 783 serum samples tested ...</p>
+    <a class="more" href="https://www.who.int/emergencies/disease-outbreak-news/item/1996_10_24-en" target="_blank" rel="noopener">Read on who.int &rarr;</a>
+  </article>
+  <article class="card">
+    <div class="meta">
+      <span class="badge">no DON id</span>
+      <span>1996 report (archive: 2021-06-08)</span>
+      <span>WHO Disease Outbreak News</span>
+    </div>
+    <h2><a href="https://www.who.int/emergencies/disease-outbreak-news/item/1996_10_31a-en" target="_blank" rel="noopener">1996 - Dengue/dengue haemorrhagic fever in India - Update</a></h2>
+    <p>31 October 1996 Disease Outbreak Reported Since the report on 22 October, the daily bulletins from the National Institute of Communicable Diseases in Delhi have informed of about 200 new cases of dengue and dengue haemorrhagic fever per day bringing the total number of cases to 7 427 at 29 October. Of these 297 (4%) ...</p>
+    <a class="more" href="https://www.who.int/emergencies/disease-outbreak-news/item/1996_10_31a-en" target="_blank" rel="noopener">Read on who.int &rarr;</a>
+  </article>
+  <article class="card">
+    <div class="meta">
+      <span class="badge">no DON id</span>
+      <span>1996 report (archive: 2021-06-08)</span>
+      <span>WHO Disease Outbreak News</span>
+    </div>
+    <h2><a href="https://www.who.int/emergencies/disease-outbreak-news/item/1996_11_12b-en" target="_blank" rel="noopener">1996 - Dengue haemorrhagic fever in India</a></h2>
+    <p>12 November 1996 Disease Outbreak Reported The daily number of new cases reported by the National Institute of Communicable Diseases in Delhi declined from about 200 new cases of dengue and dengue haemorrhagic fever at the end of October to 173 on 1 November, 105 on 2 November and 102 on 3 November. The total number ...</p>
+    <a class="more" href="https://www.who.int/emergencies/disease-outbreak-news/item/1996_11_12b-en" target="_blank" rel="noopener">Read on who.int &rarr;</a>
+  </article>
+  <article class="card">
+    <div class="meta">
+      <span class="badge">no DON id</span>
+      <span>1996 report (archive: 2021-06-08)</span>
+      <span>WHO Disease Outbreak News</span>
+    </div>
+    <h2><a href="https://www.who.int/emergencies/disease-outbreak-news/item/1996_11_15a-en" target="_blank" rel="noopener">1996 - Dengue/dengue haemorrhagic fever in India - Update 2</a></h2>
+    <p>15 November 1996 Disease Outbreak Reported The daily number of new cases reported by the National Institute of Communicable Diseases in Delhi has remained below 100 in the last few days (92 on 4 November, 83 on 5 November, 84 on 6 November and 85 on 7 November. The total number of cases reported up to 7 November was 8 ...</p>
+    <a class="more" href="https://www.who.int/emergencies/disease-outbreak-news/item/1996_11_15a-en" target="_blank" rel="noopener">Read on who.int &rarr;</a>
+  </article>
+  <article class="card">
+    <div class="meta">
+      <span class="badge">no DON id</span>
+      <span>1996 report (archive: 2021-06-08)</span>
+      <span>WHO Disease Outbreak News</span>
+    </div>
+    <h2><a href="https://www.who.int/emergencies/disease-outbreak-news/item/1996_11_20-en" target="_blank" rel="noopener">1996 - Dengue/dengue haemorrhagic fever in India - Update 3</a></h2>
+    <p>20 November 1996 Disease Outbreak Reported The daily number of new cases reported by the National Institute of Communicable Diseases in Delhi declined to below 50 in the second week of November (54 on 8 November, 28 on 9 November, 27 on 10 November and 32 on 11 November and 29 on 12 November). The peak occurred on 20 ...</p>
+    <a class="more" href="https://www.who.int/emergencies/disease-outbreak-news/item/1996_11_20-en" target="_blank" rel="noopener">Read on who.int &rarr;</a>
+  </article>
+  <article class="card">
+    <div class="meta">
+      <span class="badge">no DON id</span>
+      <span>1996 report (archive: 2021-06-08)</span>
+      <span>WHO Disease Outbreak News</span>
+    </div>
+    <h2><a href="https://www.who.int/emergencies/disease-outbreak-news/item/1996_11_28a-en" target="_blank" rel="noopener">1996 - Dengue/dengue haemorrhagic fever in India - Update 4</a></h2>
+    <p>28 November 1996 Disease Outbreak Reported Ninety-three new cases of dengue and DHF were reported from the infectious disease hospitals in Delhi in the period 13 to 19 November, bringing the total number of cases to 8 777 of which 354 were fatal (4%). The daily number of new cases fluctuated between 28 and 3. During ...</p>
+    <a class="more" href="https://www.who.int/emergencies/disease-outbreak-news/item/1996_11_28a-en" target="_blank" rel="noopener">Read on who.int &rarr;</a>
+  </article>
+  <article class="card">
+    <div class="meta">
+      <span class="badge">no DON id</span>
+      <span>1997 report (archive: 2021-06-08)</span>
+      <span>WHO Disease Outbreak News</span>
+    </div>
+    <h2><a href="https://www.who.int/emergencies/disease-outbreak-news/item/1997_10_27-en" target="_blank" rel="noopener">1997 - Leptospirosis in India</a></h2>
+    <p>27 October 1997 Disease Outbreak Reported In 1997 leptospirosis spread to Surat district Gujarat State from Valsad district south of Surat where the diseases has been reported for many years. Cases started occurring mid-July. As of 11 September, 281 cases and 34 deaths (case-fatality rate, CFR 12%) had been reported ...</p>
+    <a class="more" href="https://www.who.int/emergencies/disease-outbreak-news/item/1997_10_27-en" target="_blank" rel="noopener">Read on who.int &rarr;</a>
+  </article>
+  <article class="card">
+    <div class="meta">
+      <span class="badge">no DON id</span>
+      <span>2001 report (archive: 2021-06-07)</span>
+      <span>WHO Disease Outbreak News</span>
+    </div>
+    <h2><a href="https://www.who.int/emergencies/disease-outbreak-news/item/2001_08_14-en" target="_blank" rel="noopener">2001 - Cholera in India</a></h2>
+    <p>14 August 2001 Disease Outbreak Reported Detected through its early warning surveillance system, the Government of Orissa has reported 34 111 cases of diarrhoea including 33 deaths, in 24 districts in Orissa State since 7 July 2001, related to the floods that occurred at that time. Orissa has a population of 37 ...</p>
+    <a class="more" href="https://www.who.int/emergencies/disease-outbreak-news/item/2001_08_14-en" target="_blank" rel="noopener">Read on who.int &rarr;</a>
+  </article>
+  <article class="card">
+    <div class="meta">
+      <span class="badge">no DON id</span>
+      <span>2002 report (archive: 2021-06-07)</span>
+      <span>WHO Disease Outbreak News</span>
+    </div>
+    <h2><a href="https://www.who.int/emergencies/disease-outbreak-news/item/2002_02_20-en" target="_blank" rel="noopener">2002 - Plague in India</a></h2>
+    <p>20 February 2002 Disease Outbreak Reported As of 19 February 2002, the Ministry of Health, India has reported a total of 16 cases of pneumonic plague including 4 deaths in Hat Koti village, Shimla district, Himachal Pradesh state, since the onset of the outbreak on 4 February 2002. The series of tests carried out by ...</p>
+    <a class="more" href="https://www.who.int/emergencies/disease-outbreak-news/item/2002_02_20-en" target="_blank" rel="noopener">Read on who.int &rarr;</a>
+  </article>
+  <article class="card">
+    <div class="meta">
+      <span class="badge">no DON id</span>
+      <span>2021-06-07</span>
+      <span>WHO Disease Outbreak News</span>
+    </div>
+    <h2><a href="https://www.who.int/emergencies/disease-outbreak-news/item/2003_10_30-en" target="_blank" rel="noopener">Dengue fever in India</a></h2>
+    <p>30 October 2003 Disease Outbreak Reported From 1 June to 28 October 2003, 1 723 laboratory confirmed cases of dengue fever have been reported in Delhi and surrounding areas. Four deaths among laboratory confirmed cases have been reported on 28 October. Additional information is being sought on possible cases of dengue ...</p>
+    <a class="more" href="https://www.who.int/emergencies/disease-outbreak-news/item/2003_10_30-en" target="_blank" rel="noopener">Read on who.int &rarr;</a>
+  </article>
+  <article class="card">
+    <div class="meta">
+      <span class="badge">no DON id</span>
+      <span>2021-06-07</span>
+      <span>WHO Disease Outbreak News</span>
+    </div>
+    <h2><a href="https://www.who.int/emergencies/disease-outbreak-news/item/2003_11_12-en" target="_blank" rel="noopener">Dengue fever in India - update</a></h2>
+    <p>12 November 2003 Disease Outbreak Reported From 1 June to 9 November 2003, 2185 laboratory confirmed cases of dengue fever have been reported in Delhi and surrounding areas (see previous report). Additional information is being sought to determine possible cases of dengue haemorrhagic fever. Circulating dengue virus ...</p>
+    <a class="more" href="https://www.who.int/emergencies/disease-outbreak-news/item/2003_11_12-en" target="_blank" rel="noopener">Read on who.int &rarr;</a>
+  </article>
+  <article class="card">
+    <div class="meta">
+      <span class="badge">2018-DON51</span>
+      <span>2021-06-03</span>
+      <span>WHO Disease Outbreak News</span>
+    </div>
+    <h2><a href="https://www.who.int/emergencies/disease-outbreak-news/item/31-may-2018-nipah-virus-india-en" target="_blank" rel="noopener">Nipah virus - India</a></h2>
+    <p>On 19 May 2018, three deaths due to Nipah virus infection were reported in Kozhikode District, Kerala State, India. The three deaths occurred in a family cluster and a fourth death was subsequently reported in a health care worker who was involved in treatment of the family in the local hospital. Laboratory testing of ...</p>
+    <a class="more" href="https://www.who.int/emergencies/disease-outbreak-news/item/31-may-2018-nipah-virus-india-en" target="_blank" rel="noopener">Read on who.int &rarr;</a>
+  </article>
+  <article class="card">
+    <div class="meta">
+      <span class="badge">2018-DON67</span>
+      <span>2021-06-03</span>
+      <span>WHO Disease Outbreak News</span>
+    </div>
+    <h2><a href="https://www.who.int/emergencies/disease-outbreak-news/item/07-august-2018-nipah-virus-india-en" target="_blank" rel="noopener">Nipah virus – India</a></h2>
+    <p>As of 17 July 2018, a total of 19 Nipah virus (NiV) cases, including 17 deaths, were reported from Kerala State: 18 of the cases were laboratory-confirmed and the deceased index case was suspected to have NiV but could not be tested. The outbreak was localized to two districts in Kerala State: Kozhikode and ...</p>
+    <a class="more" href="https://www.who.int/emergencies/disease-outbreak-news/item/07-august-2018-nipah-virus-india-en" target="_blank" rel="noopener">Read on who.int &rarr;</a>
+  </article>
+  <article class="card">
+    <div class="meta">
+      <span class="badge">2017DON149</span>
+      <span>2017-05-26</span>
+      <span>WHO Disease Outbreak News</span>
+    </div>
+    <h2><a href="https://www.who.int/emergencies/disease-outbreak-news/item/26-may-2017-zika-ind-en" target="_blank" rel="noopener">Zika virus disease – India</a></h2>
+    <p>On 15 May 2017, the Ministry of Health and Family Welfare-Government of India (MoHFW) reported three laboratory-confirmed cases of Zika virus disease in Bapunagar area, Ahmedabad District, Gujarat, State, India. The routine laboratory surveillance detected a laboratory-confirmed case of Zika virus disease through ...</p>
+    <a class="more" href="https://www.who.int/emergencies/disease-outbreak-news/item/26-may-2017-zika-ind-en" target="_blank" rel="noopener">Read on who.int &rarr;</a>
+  </article>
+  <article class="card">
+    <div class="meta">
+      <span class="badge">no DON id</span>
+      <span>2006-10-17</span>
+      <span>WHO Disease Outbreak News</span>
+    </div>
+    <h2><a href="https://www.who.int/emergencies/disease-outbreak-news/item/2006_10_17-en" target="_blank" rel="noopener">Chikungunya in India</a></h2>
+    <p>17 October 2006 From February 2006 to 10 October 2006, the WHO Regional Office for South-East Asia has reported 151 districts in 8 states/provinces of India affected by chikungunya fever (see below). The affected states are Andhra Pradesh, Andaman &amp; Nicobar Islands, Tamil Nadu, Karnataka, Maharashtra, Gujarat, Madhya ...</p>
+    <a class="more" href="https://www.who.int/emergencies/disease-outbreak-news/item/2006_10_17-en" target="_blank" rel="noopener">Read on who.int &rarr;</a>
+  </article>
+  <article class="card">
+    <div class="meta">
+      <span class="badge">no DON id</span>
+      <span>2006-02-23</span>
+      <span>WHO Disease Outbreak News</span>
+    </div>
+    <h2><a href="https://www.who.int/emergencies/disease-outbreak-news/item/2006_02_23-en" target="_blank" rel="noopener">Avian influenza – situation in India – update</a></h2>
+    <p>23 February 2006 The Ministry of Health and Family Welfare in India has informed WHO that no human cases of H5N1 infection have been detected to date. Tests conducted on samples taken from persons under investigation and their close contacts have yielded no positive results as of today. Testing has been undertaken at ...</p>
+    <a class="more" href="https://www.who.int/emergencies/disease-outbreak-news/item/2006_02_23-en" target="_blank" rel="noopener">Read on who.int &rarr;</a>
+  </article>
+  <article class="card">
+    <div class="meta">
+      <span class="badge">no DON id</span>
+      <span>2006-02-21</span>
+      <span>WHO Disease Outbreak News</span>
+    </div>
+    <h2><a href="https://www.who.int/emergencies/disease-outbreak-news/item/2006_02_21-en" target="_blank" rel="noopener">Avian influenza – situation in India</a></h2>
+    <p>21 February 2006 On 18 February, agricultural authorities in India confirmed the country’s first outbreak of highly pathogenic H5N1 avian influenza in poultry. The disease was detected at several commercial farms in the Navapur sub-district in the western state of Maharashtra. Prior to that date, large numbers of ...</p>
+    <a class="more" href="https://www.who.int/emergencies/disease-outbreak-news/item/2006_02_21-en" target="_blank" rel="noopener">Read on who.int &rarr;</a>
+  </article>
+  <article class="card">
+    <div class="meta">
+      <span class="badge">no DON id</span>
+      <span>2005-09-13</span>
+      <span>WHO Disease Outbreak News</span>
+    </div>
+    <h2><a href="https://www.who.int/emergencies/disease-outbreak-news/item/2005_09_13a-en" target="_blank" rel="noopener">Japanese Encephalitis (JE) in India</a></h2>
+    <p>13 September 2005 1145 cases of Japanese encephalitis have been reported from 14 districts of Uttar Pradesh Province, India from 29 July to 30 August 2005. About one-fourth of these (n=296) have died. 90 cases from the adjoining districts of Bihar have also been admitted to the hospitals in Uttar Pradesh. The majority ...</p>
+    <a class="more" href="https://www.who.int/emergencies/disease-outbreak-news/item/2005_09_13a-en" target="_blank" rel="noopener">Read on who.int &rarr;</a>
+  </article>
+  <article class="card">
+    <div class="meta">
+      <span class="badge">no DON id</span>
+      <span>2005-05-30</span>
+      <span>WHO Disease Outbreak News</span>
+    </div>
+    <h2><a href="https://www.who.int/emergencies/disease-outbreak-news/item/2005_05_30a-en" target="_blank" rel="noopener">Meningococcal disease in India - update 3</a></h2>
+    <p>30 May 2005 As of 26th May, 2005, the cumulative total of the number of cases is at 368 with 37 deaths (CFR=10.1%). 248 cases have been discharged from hospital. The age distribution of cases show about 6% under age five, 32% between the ages of 5-14 years, 44% between 15-29 years, 10% between the ages of 30-44 and 6% ...</p>
+    <a class="more" href="https://www.who.int/emergencies/disease-outbreak-news/item/2005_05_30a-en" target="_blank" rel="noopener">Read on who.int &rarr;</a>
+  </article>
+  <article class="card">
+    <div class="meta">
+      <span class="badge">no DON id</span>
+      <span>2005-05-17</span>
+      <span>WHO Disease Outbreak News</span>
+    </div>
+    <h2><a href="https://www.who.int/emergencies/disease-outbreak-news/item/2005_05_17-en" target="_blank" rel="noopener">Meningococcal disease in India - update 2</a></h2>
+    <p>17 May 2005 As of 16th May 2005, 303 cases of meningococcal disease have been reported in Delhi with 26 deaths. The majority of cases and all deaths have occurred in young adult population between 16 -30 years of age. The National Institute of Communicable Diseases (NICD) has demonstrated the presence of Neisseria ...</p>
+    <a class="more" href="https://www.who.int/emergencies/disease-outbreak-news/item/2005_05_17-en" target="_blank" rel="noopener">Read on who.int &rarr;</a>
+  </article>
+  <article class="card">
+    <div class="meta">
+      <span class="badge">no DON id</span>
+      <span>2005-05-12</span>
+      <span>WHO Disease Outbreak News</span>
+    </div>
+    <h2><a href="https://www.who.int/emergencies/disease-outbreak-news/item/2005_05_12-en" target="_blank" rel="noopener">Meningococcal disease in India - update</a></h2>
+    <p>12 May 2005 Between 29 March and 10 May 2005, a total of 214 cases including 16 deaths (case fatality rate 7.5%) has been reported to WHO (see previous report). The National Institute of Communicable Diseases (NICD) has confirmed N. meningitidis serogroup A in 7 cerebrospinal fluid specimens. Most of the cases have ...</p>
+    <a class="more" href="https://www.who.int/emergencies/disease-outbreak-news/item/2005_05_12-en" target="_blank" rel="noopener">Read on who.int &rarr;</a>
+  </article>
+  <article class="card">
+    <div class="meta">
+      <span class="badge">no DON id</span>
+      <span>2005-05-09</span>
+      <span>WHO Disease Outbreak News</span>
+    </div>
+    <h2><a href="https://www.who.int/emergencies/disease-outbreak-news/item/2005_05_09-en" target="_blank" rel="noopener">Meningococcal disease in India</a></h2>
+    <p>9 May 2005 This update is from the Communicable Diseases Department, WHO Regional Office for South-East Asia Since 29 March 2005, 111 cases of meningococcal disease have been reported in Delhi till 10 am on 6 May 2005. To date 15 deaths have been reported. Majority of cases and all deaths have occurred in young adult ...</p>
+    <a class="more" href="https://www.who.int/emergencies/disease-outbreak-news/item/2005_05_09-en" target="_blank" rel="noopener">Read on who.int &rarr;</a>
+  </article>
+</main>"
+<footer>
+  <p><strong>Source:</strong> World Health Organization &mdash;
+  <a href="https://www.who.int/emergencies/disease-outbreak-news" target="_blank" rel="noopener">Disease Outbreak News</a>.
+  &copy; WHO 2026, licensed under
+  <a href="https://www.who.int/about/policies/publishing/copyright" target="_blank" rel="noopener">CC BY-NC-SA 3.0 IGO</a>
+  (non-commercial reuse with attribution). Content is retrieved, not adapted; not endorsed by WHO.</p>
+  <p>Standalone prototype demo &mdash; no AROHA application files were used or modified.
+  Regenerate: <code>python who_latest_demo.py</code> (refresh data first with
+  <code>python who_outbreaks.py</code>).</p>
+</footer>
+<script>
+function filterCards() {
+  var q = document.getElementById('q').value.toLowerCase();
+  var cards = document.querySelectorAll('.card'), shown = 0;
+  cards.forEach(function (c) {
+    var hit = c.textContent.toLowerCase().indexOf(q) !== -1;
+    c.style.display = hit ? '' : 'none';
+    if (hit) shown++;
+  });
+  document.getElementById('count').textContent = shown + ' shown';
+}
+</script>
+</body>
+</html>

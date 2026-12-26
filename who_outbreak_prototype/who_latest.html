@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WHO Disease Outbreak News - Latest</title>
+<style>
+:root { --red: #c8102e; --ink: #1c2430; --muted: #5b6675; --line: #e4e8ee; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; color: var(--ink);
+       background: #f5f7fa; }
+header { background: var(--red); color: #fff; padding: 22px 28px; }
+header h1 { margin: 0 0 4px; font-size: 22px; }
+header .sub { font-size: 13px; opacity: .92; }
+.toolbar { display: flex; gap: 12px; align-items: center; padding: 14px 28px;
+           background: #fff; border-bottom: 1px solid var(--line); position: sticky;
+           top: 0; z-index: 5; }
+.toolbar input { flex: 1; max-width: 420px; padding: 9px 12px; font-size: 14px;
+                 border: 1px solid #c9d1db; border-radius: 6px; }
+.toolbar .count { font-size: 13px; color: var(--muted); }
+main { padding: 20px 28px 40px; max-width: 980px; margin: 0 auto; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 10px;
+        padding: 16px 18px; margin-bottom: 14px; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+.card .meta { display: flex; gap: 10px; align-items: center; font-size: 12px;
+              color: var(--muted); margin-bottom: 6px; flex-wrap: wrap; }
+.badge { background: #fdeaec; color: var(--red); font-weight: 600;
+         padding: 2px 8px; border-radius: 999px; }
+.card h2 { font-size: 16px; margin: 2px 0 8px; line-height: 1.35; }
+.card h2 a { color: var(--ink); text-decoration: none; }
+.card h2 a:hover { color: var(--red); text-decoration: underline; }
+.card p { margin: 0; font-size: 13.5px; line-height: 1.5; color: #39424e; }
+.card .more { display: inline-block; margin-top: 8px; font-size: 13px;
+              font-weight: 600; color: var(--red); text-decoration: none; }
+footer { padding: 18px 28px 30px; max-width: 980px; margin: 0 auto;
+         font-size: 12px; color: var(--muted); line-height: 1.6; }
+footer a { color: var(--muted); }
+.empty { color: var(--muted); font-size: 14px; padding: 30px 0; }
+.stats { background: #fff; border: 1px solid var(--line); border-radius: 10px;
+         padding: 16px 18px; margin-bottom: 16px; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+.stats h3 { margin: 0 0 8px; font-size: 15px; }
+.stats .big { font-size: 14px; color: #39424e; margin: 0 0 10px; }
+.stats .big strong { color: var(--red); }
+.stats table { border-collapse: collapse; font-size: 13px; margin-bottom: 4px; }
+.stats td, .stats th { padding: 4px 20px 4px 0; text-align: left; }
+.stats th { color: var(--muted); font-weight: 600; border-bottom: 1px solid var(--line); }
+.stats .note { margin: 8px 0 0; font-size: 12px; color: var(--muted); line-height: 1.5; }
+@media print {
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { background: #fff; }
+  .toolbar { display: none; }
+  .card, .stats { break-inside: avoid; page-break-inside: avoid; box-shadow: none; }
+  main { padding: 16px 0 24px; }
+  a { color: inherit; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>WHO Disease Outbreak News &mdash; Latest 15</h1>
+  <div class="sub">AROHA prototype demo &middot; generated 2026-10-17 16:37 UTC &middot; from who_outbreaks_normalized.json (same records as Pinecone namespace who_don)</div>
+</header>
+<div class="toolbar">
+  <input id="q" type="search" placeholder="Filter by disease, country, DON id..."
+         oninput="filterCards()">
+  <span class="count" id="count">15 shown</span>
+</div>
+<main>
+
+  <article class="card">
+    <div class="meta">
+      <span class="badge">2026-DON618</span>
+      <span>2026-09-25</span>
+      <span>WHO Disease Outbreak News</span>
+    </div>
+    <h2><a href="https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON618" target="_blank" rel="noopener">Ebola disease caused by Bundibugyo virus - Democratic Republic of the Congo</a></h2>
+    <p>Since the previous Disease Outbreak News was published on 11 September 2026, an additional 1133 confirmed cases, including 532 confirmed deaths, have been reported in the Democratic Republic of the Congo. The seven-day moving average shows a resurgence in early September followed by a decline over the most recent ...</p>
+    <a class="more" href="https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON618" target="_blank" rel="noopener">Read on who.int &rarr;</a>
+  </article>
+  <article class="card">
+    <div class="meta">
+      <span class="badge">2026-DON617</span>
+      <span>2026-09-10</span>
+      <span>WHO Disease Outbreak News</span>
+    </div>
+    <h2><a href="https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON617" target="_blank" rel="noopener">Ebola disease caused by Bundibugyo virus - Democratic Republic of the Congo</a></h2>
+    <p>Since the publication of the previous Disease Outbreak News on 28 August 2026, additional confirmed cases and deaths of Bundibugyo virus disease (BVD) have been reported only in the Democratic Republic of the Congo. As of 7 September 2026, a cumulative total of 6778 confirmed cases has been reported: 6757 in the ...</p>
+    <a class="more" href="https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON617" target="_blank" rel="noopener">Read on who.int &rarr;</a>
+  </article>
+  <article class="card">
+    <div class="meta">
+      <span class="badge">2026-DON616</span>
+      <span>2026-08-28</span>
+      <span>WHO Disease Outbreak News</span>
+    </div>
+    <h2><a href="https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON616" target="_blank" rel="noopener">Ebola disease caused by Bundibugyo virus - Democratic Republic of the Congo</a></h2>
+    <p>Since the previous Disease Outbreak News was published on 14 August 2026, additional confirmed cases and deaths of BVD have been reported only in the Democratic Republic of the Congo. Cumulatively as of 26 August 2026, 5815 confirmed cases have been reported: 5794 in the Democratic Republic of the Congo (including two ...</p>
+    <a class="more" href="https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON616" target="_blank" rel="noopener">Read on who.int &rarr;</a>
+  </article>
+  <article class="card">
+    <div class="meta">
+      <span class="badge">2026-DON615</span>
+      <span>2026-08-14</span>
+      <span>WHO Disease Outbreak News</span>
+    </div>
+    <h2><a href="https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON615" target="_blank" rel="noopener">Ebola disease caused by Bundibugyo virus - Democratic Republic of the Congo</a></h2>
+    <p>Since the previous Disease Outbreak News was published on 1 August 2026, additional confirmed cases and deaths of BVD have been only reported in the Democratic Republic of the Congo. Cumulatively as of 12 August 2026, 4686 confirmed cases have been reported: 4665 in the Democratic Republic of the Congo (including two ...</p>
+    <a class="more" href="https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON615" target="_blank" rel="noopener">Read on who.int &rarr;</a>
+  </article>
+  <article class="card">
+    <div class="meta">
+      <span class="badge">2026-DON614</span>
+      <span>2026-08-01</span>
+      <span>WHO Disease Outbreak News</span>
+    </div>
+    <h2><a href="https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON614" target="_blank" rel="noopener">Ebola disease caused by Bundibugyo virus - Democratic Republic of the Congo</a></h2>
+    <p>Since the previous Disease Outbreak News was published on 17 July 2026, additional confirmed cases and deaths have been reported only in the Democratic Republic of the Congo. Cumulatively, 3626 confirmed cases have been reported: 3605 in the Democratic Republic of the Congo (including two cases diagnosed in the ...</p>
+    <a class="more" href="https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON614" target="_blank" rel="noopener">Read on who.int &rarr;</a>
+  </article>
+  <article class="card">
+    <div class="meta">
+      <span class="badge">2026-DON613</span>
+      <span>2026-07-17</span>
+      <span>WHO Disease Outbreak News</span>
+    </div>
+    <h2><a href="https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON613" target="_blank" rel="noopener">Ebola disease caused by Bundibugyo virus, Democratic Republic of the Congo &amp; Uganda</a></h2>
+    <p>Since the previous Disease Outbreak News was published on 3 July 2026, the number of confirmed cases and deaths has increased substantially in the Democratic Republic of the Congo. In total, 2145 confirmed cases have been reported: 2124 in the Democratic Republic of the Congo (including two cases with diagnosis in the ...</p>
+    <a class="more" href="https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON613" target="_blank" rel="noopener">Read on who.int &rarr;</a>
+  </article>
+  <article class="card">
+    <div class="meta">
+      <span class="badge">2026-DON612</span>
+      <span>2026-07-03</span>
+      <span>WHO Disease Outbreak News</span>
+    </div>
+    <h2><a href="https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON612" target="_blank" rel="noopener">Ebola disease caused by Bundibugyo virus, Democratic Republic of the Congo &amp; Uganda</a></h2>
+    <p>Since the last Disease Outbreak News was published on 19 June 2026, the number of confirmed cases and deaths have increased rapidly in the Democratic Republic of the Congo. In total, 1481 confirmed cases; 1460 from the Democratic Republic of the Congo, 20 from Uganda and one from France (linked to DRC); and 454 deaths ...</p>
+    <a class="more" href="https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON612" target="_blank" rel="noopener">Read on who.int &rarr;</a>
+  </article>
+  <article class="card">
+    <div class="meta">
+      <span class="badge">2026-DON611</span>
+      <span>2026-07-02</span>
+      <span>WHO Disease Outbreak News</span>
+    </div>
+    <h2><a href="https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON611" target="_blank" rel="noopener">Hantavirus outbreak linked to cruise ship travel, Multi-locations</a></h2>
+    <p>On 2 May 2026, in accordance with the International Health Regulations (2005) (IHR), WHO received a notification from the National IHR Focal Point (NFP) of the United Kingdom of a cluster of severe acute respiratory illness aboard the Netherlands-flagged cruise ship M/V Hondius, with further details rapidly notified ...</p>
+    <a class="more" href="https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON611" target="_blank" rel="noopener">Read on who.int &rarr;</a>
+  </article>
+  <article class="card">
+    <div class="meta">
+      <span class="badge">2026-DON609</span>
+      <span>2026-06-25</span>
+      <span>WHO Disease Outbreak News</span>
+    </div>
+    <h2><a href="https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON609" target="_blank" rel="noopener">Nipah virus disease - India</a></h2>
+    <p>On 11 June 2026, WHO was informed of a laboratory-confirmed case of Nipah virus infection reported in Kozhikode district, Kerala State. Initial positive results were obtained through PCR testing at local laboratories and were subsequently confirmed by RT‑PCR at the National Institute of Virology, Pune. The case is an ...</p>
+    <a class="more" href="https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON609" target="_blank" rel="noopener">Read on who.int &rarr;</a>
+  </article>
+  <article class="card">
+    <div class="meta">
+      <span class="badge">2026-DON610</span>
+      <span>2026-06-24</span>
+      <span>WHO Disease Outbreak News</span>
+    </div>
+    <h2><a href="https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON610" target="_blank" rel="noopener">Yellow fever - Global</a></h2>
+    <p>Globally, in 2025 and early 2026, sylvatic yellow fever (YF) transmission in high-risk areas has been strongly influenced by rainfall, temperature and mosquito ecology. In 2025, the epidemiological situation was defined by sustained transmission in Africa and a notable rise in the Americas, including spread into ...</p>
+    <a class="more" href="https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON610" target="_blank" rel="noopener">Read on who.int &rarr;</a>
+  </article>
+  <article class="card">
+    <div class="meta">
+      <span class="badge">2026-DON608</span>
+      <span>2026-06-19</span>
+      <span>WHO Disease Outbreak News</span>
+    </div>
+    <h2><a href="https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON608" target="_blank" rel="noopener">Ebola disease caused by Bundibugyo virus, Democratic Republic of the Congo &amp; Uganda</a></h2>
+    <p>Since the last Disease Outbreak News was published on 13 June 2026, the number of confirmed cases and deaths have increased rapidly in the Democratic Republic of the Congo. In total, 915 confirmed cases; 896 from the Democratic Republic of the Congo and 19 from Uganda; and 234 deaths including two from Uganda, have ...</p>
+    <a class="more" href="https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON608" target="_blank" rel="noopener">Read on who.int &rarr;</a>
+  </article>
+  <article class="card">
+    <div class="meta">
+      <span class="badge">2026-DON607</span>
+      <span>2026-06-13</span>
+      <span>WHO Disease Outbreak News</span>
+    </div>
+    <h2><a href="https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON607" target="_blank" rel="noopener">Ebola disease caused by Bundibugyo virus, Democratic Republic of the Congo &amp; Uganda</a></h2>
+    <p>Since the last Disease Outbreak News was published on 8 June 2026, the number of confirmed cases and deaths have increased rapidly in the Democratic Republic of the Congo. In total, 695 confirmed cases; 676 from the Democratic Republic of the Congo and 19 from Uganda; and 138 deaths including two from Uganda, have ...</p>
+    <a class="more" href="https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON607" target="_blank" rel="noopener">Read on who.int &rarr;</a>
+  </article>
+  <article class="card">
+    <div class="meta">
+      <span class="badge">2026-DON606</span>
+      <span>2026-06-08</span>
+      <span>WHO Disease Outbreak News</span>
+    </div>
+    <h2><a href="https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON606" target="_blank" rel="noopener">Ebola disease caused by Bundibugyo virus, Democratic Republic of the Congo &amp; Uganda</a></h2>
+    <p>Since the last Disease Outbreak News was published on 29 May 2026, the number of confirmed cases and deaths have increased rapidly in the Democratic Republic of the Congo and Uganda. In total, 534 confirmed cases including 93 deaths (case fatality rate [CFR] 17.4%) have been reported from both countries, while at ...</p>
+    <a class="more" href="https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON606" target="_blank" rel="noopener">Read on who.int &rarr;</a>
+  </article>
+  <article class="card">
+    <div class="meta">
+      <span class="badge">2026-DON605</span>
+      <span>2026-05-29</span>
+      <span>WHO Disease Outbreak News</span>
+    </div>
+    <h2><a href="https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON605" target="_blank" rel="noopener">Ebola disease caused by Bundibugyo virus, Democratic Republic of the Congo &amp; Uganda</a></h2>
+    <p>Since the last Disease Outbreak News was published on 21 May 2026, the number of suspected and confirmed cases has increased rapidly in the Democratic Republic of the Congo. In total, 906 suspected cases, including 223 deaths among suspected cases have been reported from Democratic Republic of the Congo; and 134 ...</p>
+    <a class="more" href="https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON605" target="_blank" rel="noopener">Read on who.int &rarr;</a>
+  </article>
+  <article class="card">
+    <div class="meta">
+      <span class="badge">2026-DON604</span>
+      <span>2026-05-28</span>
+      <span>WHO Disease Outbreak News</span>
+    </div>
+    <h2><a href="https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON604" target="_blank" rel="noopener">Hantavirus outbreak linked to cruise ship travel, Multi-locations</a></h2>
+    <p>On 2 May 2026, WHO received notification from the IHR NFP of the United Kingdom of Great Britain and Northern Ireland (hereafter referred to as the United Kingdom) regarding a cluster of severe acute respiratory illness, including two deaths and one critically ill passenger, aboard the Netherlands-flagged cruise ship ...</p>
+    <a class="more" href="https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON604" target="_blank" rel="noopener">Read on who.int &rarr;</a>
+  </article>
+</main>"
+<footer>
+  <p><strong>Source:</strong> World Health Organization &mdash;
+  <a href="https://www.who.int/emergencies/disease-outbreak-news" target="_blank" rel="noopener">Disease Outbreak News</a>.
+  &copy; WHO 2026, licensed under
+  <a href="https://www.who.int/about/policies/publishing/copyright" target="_blank" rel="noopener">CC BY-NC-SA 3.0 IGO</a>
+  (non-commercial reuse with attribution). Content is retrieved, not adapted; not endorsed by WHO.</p>
+  <p>Standalone prototype demo &mdash; no AROHA application files were used or modified.
+  Regenerate: <code>python who_latest_demo.py</code> (refresh data first with
+  <code>python who_outbreaks.py</code>).</p>
+</footer>
+<script>
+function filterCards() {
+  var q = document.getElementById('q').value.toLowerCase();
+  var cards = document.querySelectorAll('.card'), shown = 0;
+  cards.forEach(function (c) {
+    var hit = c.textContent.toLowerCase().indexOf(q) !== -1;
+    c.style.display = hit ? '' : 'none';
+    if (hit) shown++;
+  });
+  document.getElementById('count').textContent = shown + ' shown';
+}
+</script>
+</body>
+</html>

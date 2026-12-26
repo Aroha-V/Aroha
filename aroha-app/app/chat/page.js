@@ -72,6 +72,7 @@ const D = {
   send:    'M2.01 21L23 12 2.01 3 2 10l15 2-15 2z',
   trash:   'M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z',
   export:  'M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z',
+  home:    'M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z',
   copy:    'M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z',
   check:   'M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z',
   plus:    'M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z',
@@ -249,7 +250,7 @@ function InputBar({ onSend, disabled }) {
           overflow:'hidden', borderRadius:10,
         }}>
           <div className="flex items-end gap-2" style={{ padding:'10px 10px 10px 14px' }}>
-            <textarea ref={ref} value={text} rows={1} disabled={disabled}
+            <textarea ref={ref} value={text} rows={1} disabled={disabled} maxLength={4000}
               placeholder="Ask about outbreaks, states, diseases…"
               onChange={(e) => { setText(e.target.value); resize(); }}
               onKeyDown={(e) => { if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();submit();} }}
@@ -708,6 +709,14 @@ function ChatNavbar({ onToggleSidebar, sidebarOpen, onClear, onExport, count, us
           onMouseLeave={(e) => { e.currentTarget.style.background='transparent'; e.currentTarget.style.color=btnClr; }}>
           <Ico d={sidebarOpen ? D.close : D.menu} size={18} />
         </button>
+
+        <Link href="/" title="Back to home"
+          className="w-8 h-8 flex items-center justify-center rounded-lg transition-all"
+          style={{ color: btnClr, background:'transparent' }}
+          onMouseEnter={(e) => { e.currentTarget.style.background=btnBgHov; e.currentTarget.style.color=btnHovCl; }}
+          onMouseLeave={(e) => { e.currentTarget.style.background='transparent'; e.currentTarget.style.color=btnClr; }}>
+          <Ico d={D.home} size={18} />
+        </Link>
       </div>
 
       <div className="absolute left-1/2 -translate-x-1/2 flex items-center gap-[7px]">
@@ -930,12 +939,16 @@ function ChatPageInner() {
         headers:{ 'Content-Type':'application/json' },
         body: JSON.stringify({ message:text, conversationId: convId }),
       });
-      if (!r.ok) throw new Error(`${r.status} ${r.statusText}`);
-      const reply = await r.json();
-      const botText = typeof reply==='string' ? reply : reply.error || JSON.stringify(reply);
+      let reply = null;
+      try { reply = await r.json(); } catch {}
+      if (!r.ok) {
+        const message = typeof reply === 'string' ? reply : reply?.error || `${r.status} ${r.statusText}`;
+        throw new Error(message);
+      }
+      const botText = typeof reply==='string' ? reply : reply?.error || JSON.stringify(reply);
       setMsgs((p) => [...p, { id: Date.now()+1, role:'bot', text:botText }]);
     } catch (e) {
-      setMsgs((p) => [...p, { id:Date.now()+1, role:'bot', isError:true, text:`Server error: ${e.message}` }]);
+      setMsgs((p) => [...p, { id:Date.now()+1, role:'bot', isError:true, text:e.message || 'Unable to get a response from the chatbot.' }]);
     } finally {
       setLoad(false);
     }
