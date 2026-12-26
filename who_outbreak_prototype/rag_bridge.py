@@ -11,7 +11,7 @@ Metadata policy (Pinecone's 40 KB per-vector metadata limit):
     metadata (title, dates, URL, stable record_id).
   * The complete report stays in who_outbreaks_normalized.json and is
     retrievable by its stable ID (get_full_who_report / hydrate_match).
-  * return_who_context() mirrors Aroha/Aroha/return_context.py's contract
+  * return_who_context() mirrors Aroha/return_context.py's contract
     but hydrates full text at query time, because return_context.py
     expects full text in metadata while WHO metadata holds only an excerpt.
   * Everything lives in the `who_don` namespace; return_context() queries
@@ -33,7 +33,7 @@ from typing import Any
 from dotenv import load_dotenv
 
 # Reuse AROHA's existing .env locations (values are never printed or
-# modified): prototype dir > project root > Aroha/Aroha/.env.
+# modified): prototype dir > project root > Aroha/.env.
 # First file found wins; variables already set in the environment win too.
 _HERE = Path(__file__).resolve().parent
 for _env_file in (
@@ -288,7 +288,7 @@ def return_who_context(
     model: Any = None,
     normalized_file: str = DEFAULT_NORMALIZED_FILE,
 ) -> str:
-    """WHO counterpart of Aroha/Aroha/return_context.py.
+    """WHO counterpart of Aroha/return_context.py.
 
     Same contract as return_context(): returns the assembled context
     string, or "query_error" when nothing matches -- so a future backend

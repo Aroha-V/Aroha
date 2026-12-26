@@ -27,7 +27,7 @@
 
 ## 1. Purpose
 
-AROHA's existing assistant answers questions about **India's IDSP disease-surveillance dataset**: a CSV of outbreak records that is embedded and stored in a Pinecone vector index (`aroha-db`) by `Aroha/Aroha/ingest.py` and queried by `Aroha/Aroha/return_context.py`. That pipeline only knows what is in the Indian dataset.
+AROHA's existing assistant answers questions about **India's IDSP disease-surveillance dataset**: a CSV of outbreak records that is embedded and stored in a Pinecone vector index (`aroha-db`) by `Aroha/ingest.py` and queried by `Aroha/return_context.py`. That pipeline only knows what is in the Indian dataset.
 
 The **World Health Organization's Disease Outbreak News (DON)** is the global gold-standard source for outbreak announcements: every event gets an official WHO record with an epidemiological summary, risk assessment, response activities and public advice. Before changing any production code, we wanted answers to four questions:
 
@@ -125,7 +125,7 @@ Everything lives in two files:
 
 ### Stage 1 - Fetch one page (`http_get_json`)
 
-Plain HTTP GET via `requests.Session` with a fixed `User-Agent`, a 30-second timeout and 3 attempts with exponential backoff (1 s, 2 s) - the same retry style as `Aroha/Aroha/backend.py` uses for Gemini calls:
+Plain HTTP GET via `requests.Session` with a fixed `User-Agent`, a 30-second timeout and 3 attempts with exponential backoff (1 s, 2 s) - the same retry style as `Aroha/backend.py` uses for Gemini calls:
 
 ```python
 def http_get_json(session, url):
@@ -294,8 +294,8 @@ All numbers below come from the current artifacts on disk (`python who_outbreaks
 
 | File | Size | Contents |
 |---|---|---|
-| `who_outbreak_prototype/who_outbreaks.json` | 19.0 MB | Raw response, verbatim: 3,197 records, 64 pages, fetch timestamp |
-| `who_outbreak_prototype/who_outbreaks_normalized.json` | 13.8 MB | 3,155 unique normalized records + embedded dedupe stats |
+| `who_outbreak_prototype/who_outbreaks.json` | 19.0 MB | Generated locally by `who_outbreaks.py` (not committed): raw response, verbatim: 3,197 records, 64 pages, fetch timestamp |
+| `who_outbreak_prototype/who_outbreaks_normalized.json` | 13.8 MB | Generated locally by `who_outbreaks.py` (not committed): 3,155 unique normalized records + embedded dedupe stats |
 
 ### 6.3 Latest five outbreaks (printed by `print_report`)
 
@@ -333,7 +333,7 @@ Each also prints its full source URL, e.g. `https://www.who.int/emergencies/dise
 
 ### 7.1 How AROHA's existing pipeline works today
 
-`Aroha/Aroha/ingest.py` reads `idsp_data_final.csv`, builds a text document per row (state, district, disease, dates, cases, deaths, action), embeds it with **`all-MiniLM-L6-v2` (384 dimensions)** and upserts batches of 100 into Pinecone index **`aroha-db`** using the existing **`PC_API_Key`** environment variable. `Aroha/Aroha/return_context.py` then embeds the user's question, queries `top_k=15`, and optionally applies **India-specific metadata filters** (`state`, `disease`), keeping matches with similarity >= 0.2.
+`Aroha/ingest.py` reads `idsp_data_final.csv`, builds a text document per row (state, district, disease, dates, cases, deaths, action), embeds it with **`all-MiniLM-L6-v2` (384 dimensions)** and upserts batches of 100 into Pinecone index **`aroha-db`** using the existing **`PC_API_Key`** environment variable. `Aroha/return_context.py` then embeds the user's question, queries `top_k=15`, and optionally applies **India-specific metadata filters** (`state`, `disease`), keeping matches with similarity >= 0.2.
 
 ### 7.2 What `rag_bridge.py` adds
 
@@ -405,9 +405,9 @@ Both sanitizations depend only on the stable key, so refresh runs always reprodu
 ### 8.1 Secrets and credentials
 
 - The WHO API needs **no key**, so there was nothing new to obtain or leak.
-- The prototype loads the same `.env` locations AROHA uses (`who_outbreak_prototype/.env`, project root, `Aroha/Aroha/.env`) via `python-dotenv` - on 7 October `rag_bridge` was fixed to read `Aroha/Aroha/.env` explicitly, where the existing `PC_API_Key` lives. Values are read with `os.getenv` and **never printed or logged**.
+- The prototype loads the same `.env` locations AROHA uses (`who_outbreak_prototype/.env`, project root, `Aroha/.env`) via `python-dotenv` - on 7 October `rag_bridge` was fixed to read `Aroha/.env` explicitly, where the existing `PC_API_Key` lives. Values are read with `os.getenv` and **never printed or logged**.
 - The only Pinecone credential reference is `os.getenv("PC_API_Key")` inside the gated upsert function - the existing AROHA variable name, unchanged. The 7 October upload used that key in-process only; it was never printed, logged, or written to any file.
-- The `.env` file at `Aroha/Aroha/.env` is ignored (`Aroha/Aroha/.gitignore` contains `*.env`) and untracked; no credentials were committed, and a content scan of both output JSON files found no key-like strings (the only "secret" matches were the English word *secretions* inside WHO epidemiology prose).
+- The `.env` file at `Aroha/.env` is ignored (`Aroha/.gitignore` contains `*.env`) and untracked; no credentials were committed, and a content scan of both output JSON files found no key-like strings (the only "secret" matches were the English word *secretions* inside WHO epidemiology prose).
 - Existing AROHA credentials were not modified or rotated.
 
 ### 8.2 Source attribution and WHO terms of use
@@ -475,7 +475,7 @@ Checked against WHO's official *Copyright, Licensing and Permissions* page (http
 | `python-dotenv` | 1.1.1 |
 | Network access to `www.who.int` | Required for fetch (no auth) |
 | Core install | `pip install -r who_outbreak_prototype/requirements.txt` |
-| Only for live Pinecone steps | `pip install pinecone sentence-transformers` (pinecone 10.0.0, sentence-transformers 6.1.0 verified) + `PC_API_Key` in `Aroha/Aroha/.env` |
+| Only for live Pinecone steps | `pip install pinecone sentence-transformers` (pinecone 10.0.0, sentence-transformers 6.1.0 verified) + `PC_API_Key` in `Aroha/.env` |
 
 No API key is needed for the fetch / normalize / dedupe / offline-test stages; only the optional live-ingestion and live-query steps read `PC_API_Key`.
 

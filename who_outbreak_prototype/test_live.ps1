@@ -6,9 +6,9 @@
 
       .\test_live.ps1        # exit 0 = all passed, 1 = something failed
 
-  Steps 1-3 and 5-6 run from this folder; step 4 runs from Aroha/Aroha
+  Steps 1-3 and 5-6 run from this folder; step 4 runs from Aroha
   (under `python -c`, python-dotenv searches from the current folder, so
-  it only finds PC_API_Key when the current folder is Aroha/Aroha).
+  it only finds PC_API_Key when the current folder is Aroha).
 
   Everything is READ-ONLY: steps 1-4 only query; step 5 stops at the
   safety gate before any network access. Total ~30-60 s (the embedding
@@ -19,7 +19,7 @@
 #>
 
 $here = $PSScriptRoot
-$arohaDir = Join-Path (Split-Path $here -Parent) "Aroha\Aroha"
+$arohaDir = Join-Path (Split-Path $here -Parent) "Aroha"
 
 if (-not (Get-Command python -ErrorAction SilentlyContinue)) {
     Write-Host "[FAIL] python not found on PATH" -ForegroundColor Red
