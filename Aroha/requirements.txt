@@ -4,3 +4,4 @@ python-dotenv
 google-genai
 pinecone-client
 sentence-transformers
+pandas

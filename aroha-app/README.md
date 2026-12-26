@@ -36,6 +36,7 @@ cp .env.example .env.local
 Required environment variables:
 - `MONGODB_URI` - MongoDB connection string
 - `GEMINI_API_KEY` - Your Google Gemini API key
+- `FLASK_API_URL` - Flask chatbot backend URL (default: `http://localhost:2000`)
 - `JWT_SECRET` - Secret key for JWT tokens
 - `NEXTAUTH_SECRET` - Secret for NextAuth
 - Firebase configuration (API key, project ID, etc.)
@@ -80,7 +81,7 @@ npm start
 
 ⚠️ **Never commit `.env.local` or any file containing API keys!**
 
-⚠️ **Backend Connection:** This app requires the Flask backend to be running locally on port 2000. For production deployment, update the Flask endpoint in `app/api/chat/route.js`.
+⚠️ **Backend Connection:** This app requires the Flask backend to be running locally on port 2000. For production deployment, set `FLASK_API_URL` to the deployed Flask backend URL instead of hardcoding the localhost address.
 
 ## License
 

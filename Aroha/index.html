@@ -416,6 +416,7 @@ function InputBar({onSend, disabled}) {
               onFocus={()=>setFocus(true)}
               onBlur={()=>setFocus(false)}
               placeholder="Ask about outbreaks, states, diseases…"
+              maxLength={4000}
               rows={1} disabled={disabled}
               style={{
                 flex:1,background:'none',border:'none',outline:'none',
@@ -471,11 +472,15 @@ function App() {
     try {
       const fd=new FormData(); fd.append('message',text);
       const res = await fetch('/Chatbot',{method:'POST',body:fd});
-      if(!res.ok) throw new Error(`${res.status} ${res.statusText}`);
-      const reply = await res.json();
-      setMsgs(p=>[...p,{id:Date.now()+1,role:'bot',text:typeof reply==='string'?reply:JSON.stringify(reply)}]);
+      let reply=null;
+      try { reply=await res.json(); } catch {}
+      if(!res.ok) {
+        const message=typeof reply==='string'?reply:(reply?.error||`${res.status} ${res.statusText}`);
+        throw new Error(message);
+      }
+      setMsgs(p=>[...p,{id:Date.now()+1,role:'bot',text:typeof reply==='string'?reply:(reply?.error||JSON.stringify(reply))}]);
     } catch(e) {
-      setMsgs(p=>[...p,{id:Date.now()+1,role:'bot',isError:true,text:`Server error: ${e.message}`}]);
+      setMsgs(p=>[...p,{id:Date.now()+1,role:'bot',isError:true,text:e.message||'Unable to get a response from the chatbot.'}]);
     } finally { setLoad(false); }
   };
 

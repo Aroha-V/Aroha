@@ -66,12 +66,22 @@ def _extract_entities(query: str):
 
 
 def _build_filter(state, disease):
-    if state and disease:
-        return {"$and": [{"state": {"$eq": state}}, {"disease": {"$eq": disease}}]}
+    # Older ingested records may store disease names with list prefixes such
+    # as "v. Dengue". Include both forms so an exact metadata filter does not
+    # accidentally miss valid records and fall back to unrelated results.
+    disease_values = None
+    if disease:
+        disease_values = [disease, f"v. {disease}", f"V. {disease}"]
+
+    if state and disease_values:
+        return {"$and": [
+            {"state": {"$eq": state}},
+            {"disease": {"$in": disease_values}},
+        ]}
     if state:
         return {"state": {"$eq": state}}
-    if disease:
-        return {"disease": {"$eq": disease}}
+    if disease_values:
+        return {"disease": {"$in": disease_values}}
     return None
 
 
