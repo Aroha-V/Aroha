@@ -1,9 +1,12 @@
 import jwt from 'jsonwebtoken';
-import { cookies } from 'next/headers';
 
 const JWT_SECRET = process.env.JWT_SECRET;
 const COOKIE_NAME = 'aroha_token';
 const COOKIE_MAX_AGE = 7 * 24 * 60 * 60; // 7 days in seconds
+
+function secureCookieAttribute() {
+  return process.env.NODE_ENV === 'production' ? '; Secure' : '';
+}
 
 /** Sign a JWT and return the token string */
 export function signToken(payload) {
@@ -23,7 +26,7 @@ export function verifyToken(token) {
 export function setAuthCookie(response, token) {
   response.headers.set(
     'Set-Cookie',
-    `${COOKIE_NAME}=${token}; HttpOnly; Path=/; Max-Age=${COOKIE_MAX_AGE}; SameSite=Lax`
+    `${COOKIE_NAME}=${token}; HttpOnly; Path=/; Max-Age=${COOKIE_MAX_AGE}; SameSite=Lax${secureCookieAttribute()}`
   );
 }
 
@@ -31,7 +34,7 @@ export function setAuthCookie(response, token) {
 export function clearAuthCookie(response) {
   response.headers.set(
     'Set-Cookie',
-    `${COOKIE_NAME}=; HttpOnly; Path=/; Max-Age=0; SameSite=Lax`
+    `${COOKIE_NAME}=; HttpOnly; Path=/; Max-Age=0; SameSite=Lax${secureCookieAttribute()}`
   );
 }
 

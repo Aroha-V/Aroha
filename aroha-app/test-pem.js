@@ -12,8 +12,8 @@ try {
       rawPrivateKey = line.split('FIREBASE_PRIVATE_KEY=')[1].trim();
     }
   }
-} catch (e) {
-  console.error('❌ Error reading .env.local file:', e.message);
+} catch {
+  console.error('❌ Could not read the local environment file.');
   process.exit(1);
 }
 
@@ -37,48 +37,36 @@ if (pemMatch) {
 console.log('====================================');
 console.log('🔍 PEM Private Key Test');
 console.log('====================================');
-console.log('PEM Key Length:', privateKey.length);
-console.log('PEM Key First 150 chars:\n', privateKey.substring(0, 150));
+console.log('Checking private key format without displaying key material.');
 console.log('------------------------------------');
 
 try {
   crypto.createPrivateKey(privateKey);
   console.log('✅ RESULT: Node.js CRYPTO SUCCESSFULLY PARSED YOUR PRIVATE KEY!');
   console.log('This means the key formatting and base64 structure are 100% valid PEM!');
-} catch (err) {
+} catch {
   console.error('❌ RESULT: Node.js crypto FAILED to parse the key.');
-  console.error('Error details:', err.message);
+  console.error('The private key could not be parsed; details were omitted to protect credentials.');
   
   // Try decoding base64 to check for corrupted bytes
   if (pemMatch) {
     const cleanBase64 = pemMatch[1].replace(/\s/g, '');
     console.log('\n🔍 Analyzing Base64 Body Characters:');
-    console.log('- Cleaned Base64 Body length:', cleanBase64.length);
     
     // Find any invalid base64 characters
     const invalidChars = [];
     for (let i = 0; i < cleanBase64.length; i++) {
       const char = cleanBase64[i];
       if (!/^[A-Za-z0-9+/=]$/.test(char)) {
-        invalidChars.push({ char, index: i, code: char.charCodeAt(0) });
+        invalidChars.push(i);
       }
     }
     
     if (invalidChars.length > 0) {
       console.error(`- ❌ FOUND ${invalidChars.length} INVALID CHARACTERS INSIDE THE BASE64 BODY:`);
-      invalidChars.forEach(({ char, index, code }) => {
-        console.error(`  Index ${index}: '${char}' (char code: ${code})`);
-        
-        // Print 30 characters of context around this index
-        const start = Math.max(0, index - 20);
-        const end = Math.min(cleanBase64.length, index + 20);
-        console.log(`  Context around index ${index}:`);
-        console.log(`  [${start}..${end}]: "${cleanBase64.substring(start, index)} >> ${char} << ${cleanBase64.substring(index + 1, end)}"`);
-      });
+      console.error('Invalid character positions are omitted to avoid exposing key material.');
     } else {
       console.log('- ✅ No invalid characters found in Base64 body.');
-      console.log('- First 20 characters of body:', cleanBase64.substring(0, 20));
-      console.log('- Last 20 characters of body:', cleanBase64.substring(cleanBase64.length - 20));
     }
 
     if (cleanBase64.length % 4 !== 0) {

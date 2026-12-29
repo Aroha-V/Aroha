@@ -16,8 +16,8 @@ try {
       projectId = line.split('=')[1].trim();
     }
   }
-} catch (e) {
-  console.error('❌ Error reading .env.local file:', e.message);
+} catch {
+  console.error('❌ Could not read the local environment file.');
   process.exit(1);
 }
 
@@ -28,10 +28,7 @@ projectId = projectId ? projectId.replace(/['"]/g, '') : null;
 console.log('====================================');
 console.log('🔍 Firebase Diagnostic Tool');
 console.log('====================================');
-console.log('Loaded from .env.local:');
-console.log(`- Raw API Key:      ${rawApiKey ? `'${rawApiKey}'` : 'UNDEFINED'}`);
-console.log(`- Cleaned API Key:  ${apiKey ? `'${apiKey}'` : 'UNDEFINED'}`);
-console.log(`- Project ID:       ${projectId ? `'${projectId}'` : 'UNDEFINED'}`);
+console.log('Firebase configuration present:', Boolean(apiKey && projectId));
 console.log('------------------------------------');
 
 if (!apiKey) {
@@ -61,9 +58,9 @@ fetch(url, {
       console.log('If you still see the error in the browser, please clear your browser cache,');
       console.log('use an Incognito window, or restart Next.js.');
     } else {
-      console.log('\nℹ️ Response from Google:', JSON.stringify(data, null, 2));
+      console.log('\nℹ️ Google returned a response; response details were omitted.');
     }
   })
-  .catch((err) => {
-    console.error('❌ Network Error:', err.message);
+  .catch(() => {
+    console.error('❌ Google connectivity check failed; error details were omitted.');
   });
