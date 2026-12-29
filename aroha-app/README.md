@@ -8,25 +8,25 @@ Signup and Google authentication initiation, verification, and resend use MongoD
 
 This repository does not establish a hosting provider or proxy contract. If the deployment cannot guarantee that overwrite and origin isolation, leave the setting unset; signup and Google authentication endpoints will fail closed until a trusted address source is configured.
 
-Google sign-in verifies the Firebase ID token on the server, requires Firebase's verified-email claim, and then starts the email OTP challenge. The Google flow returns an Aroha session only after the OTP is verified. Signup and Google OTP mail is queued for the email outbox worker; actual delivery requires a configured email provider and `OTP_EMAIL_ENCRYPTION_KEY` in the server environment.
+Google sign-in verifies the Firebase ID token on the server, requires Firebase's verified-email claim, and then starts the email OTP challenge. The Google flow returns an Aroha session only after the OTP is verified. Signup and Google OTP email events are queued in the transactional MongoDB outbox. Outlook delivery is not configured, and a deployment or scheduling mechanism still needs to invoke the outbox worker; real email delivery has not been verified. Delivery also requires `OTP_EMAIL_ENCRYPTION_KEY` in the server environment.
 
 ## Prerequisites
 
 - Node.js 18+ installed
-- MongoDB running locally on port 27017
-- **Flask backend (Aroha folder)** - Get this from the company separately
+- MongoDB running as a replica set (a single-node replica set is sufficient for local development) or a supported sharded cluster; OTP/signup uses MongoDB transactions
+- Flask backend source included in the repository's top-level `Aroha/` directory
 - Gemini API key
 - Firebase project (for authentication)
 
 ## Backend Setup (Important!)
 
-This frontend requires the Flask backend to be running. Get the `Aroha` folder from your team/company and:
+This frontend requires the Flask backend in the repository's top-level `Aroha/` directory to be running. From the repository root:
 
-1. Place it in a separate directory (e.g., `f:\Projects\Aroha`)
+1. Change to the backend directory: `cd Aroha`
 2. Install Flask dependencies: `pip install -r requirements.txt`
-3. Set up the `.env` file with `GEMINI_API_KEY` and `PC_API_Key`
+3. Configure the backend's `.env` with `GEMINI_API_KEY` and `PC_API_Key`
 4. Run: `python backend.py`
-5. Backend should be accessible at `http://localhost:2000`
+5. The backend should be accessible at `http://localhost:2000`
 
 ## Setup Instructions
 
@@ -79,7 +79,7 @@ npm start
 ## Tech Stack
 
 - **Frontend:** Next.js 14, React, Tailwind CSS
-- **Backend:** Flask (separate repository)
+- **Backend:** Flask (`Aroha/` in this repository)
 - **Database:** MongoDB
 - **Auth:** NextAuth.js, Firebase
 - **AI:** Google Gemini API
